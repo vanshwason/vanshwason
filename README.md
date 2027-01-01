@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/vanshwason/vanshwason/output/room.svg" width="100%" alt="Pixel art of my room: a window with live weather from Bergen, Norway, a monitor scrolling my latest commits, a TV running DisplayX, a 3D printer at work, a book for each language I write, and a cat asleep on the server.">
+
 ### Hi, I'm Vansh.
 
 I build small apps that run on your own devices. They are private by default: no accounts, and your data stays with you.
