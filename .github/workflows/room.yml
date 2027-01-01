@@ -1,0 +1,22 @@
+name: Redraw the room
+on:
+  schedule: [{ cron: '17 */3 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node room.mjs --test && mkdir out && node room.mjs out/room.svg
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LAT: '60.39'   # Bergen, Norway: picked for its changeable weather
+          LON: '5.32'
+      # One commit, replaced each time, on its own branch: no history or contribution noise.
+      - run: |
+          cd out && git init -q -b output && git add room.svg
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Redraw the room"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" output
